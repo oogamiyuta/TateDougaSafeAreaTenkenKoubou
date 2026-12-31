@@ -31,7 +31,7 @@ Public Module OverlayRenderer
                                 g.DrawRectangle(pen, r)
                                 Dim label = z.Name
                                 Dim size = g.MeasureString(label, font)
-                                Dim lx = Math.Max(r.X + 6, Math.Min(r.X + 6, width - CInt(size.Width) - 14))
+                                Dim lx = Math.Min(r.X + 6, Math.Max(6, width - CInt(size.Width) - 14))
                                 Dim ly = r.Y + 6
                                 If ly + size.Height > height Then ly = height - CInt(size.Height) - 8
                                 g.FillRectangle(backBrush, lx - 4, ly - 2, size.Width + 8, size.Height + 4)
